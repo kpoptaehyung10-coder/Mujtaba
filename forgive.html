@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>please forgive me</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: lightpink; /* Light pink background */
+            color: #333;
+            position: relative;
+            overflow: hidden; /* To hide flowers that go out of bounds */
+        }
+        /* Random flowers in background */
+        .flower {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.7;
+        }
+        /* Kitties in corners */
+        .kitty-top-left {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 40px;
+        }
+        .kitty-top-right {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 40px;
+        }
+        .kitty-bottom-left {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 40px;
+        }
+        .kitty-bottom-right {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 40px;
+        }
+        p {
+            font-size: 24px;
+            margin-bottom: 30px;
+            background-color: rgba(255, 192, 203, 0.5); /* Light pink background for text */
+            border: 3px solid pink; /* Pink border */
+            border-radius: 15px;
+            padding: 20px;
+            display: inline-block;
+            position: relative;
+            z-index: 1; /* Above flowers */
+        }
+        button {
+            margin: 10px;
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            position: relative;
+            z-index: 1; /* Above flowers */
+        }
+        #yesBtn {
+            background-color: #4CAF50; /* Green for Yes */
+            color: white;
+        }
+        #yesBtn:hover {
+            background-color: #45a049;
+        }
+        #noBtn {
+            background-color: #f44336; /* Red for No */
+            color: white;
+        }
+        #noBtn:hover {
+            background-color: #da190b;
+        }
+        /* Firework effect */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: #ff69b4; /* Hot pink */
+            border-radius: 50%;
+            animation: burst 1s ease-out forwards;
+            z-index: 10;
+        }
+        @keyframes burst {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+        /* Final scene */
+        #finalScene {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 192, 203, 0.9); /* Semi-transparent pink overlay */
+            z-index: 5;
+            text-align: center;
+            padding-top: 200px;
+            font-size: 50px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Kitties in corners -->
+    <div class="kitty-top-left">🐱</div>
+    <div class="kitty-top-right">🐱</div>
+    <div class="kitty-bottom-left">🐱</div>
+    <div class="kitty-bottom-right">🐱</div>
+
+    <!-- Random flowers -->
+    <div class="flower" style="top: 20%; left: 10%;">🌸</div>
+    <div class="flower" style="top: 30%; left: 80%;">🌺</div>
+    <div class="flower" style="top: 50%; left: 20%;">🌷</div>
+    <div class="flower" style="top: 60%; left: 70%;">🌹</div>
+    <div class="flower" style="top: 70%; left: 40%;">🌻</div>
+    <div class="flower" style="top: 80%; left: 90%;">🌼</div>
+    <div class="flower" style="top: 10%; left: 50%;">🌸</div>
+    <div class="flower" style="top: 40%; left: 5%;">🌺</div>
+    <div class="flower" style="top: 90%; left: 30%;">🌷</div>
+    <div class="flower" style="top: 25%; left: 85%;">🌹</div>
+
+    <p id="message">please forgive me</p>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+
+    <!-- Final scene with cat giving flower -->
+    <div id="finalScene">
+        Thanks for forgiving me heres a flower 🌸🐱 (i will be your goodboy :))
+    </div>
+
+    <script>
+        let noCount = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const message = document.getElementById('message');
+        const finalScene = document.getElementById('finalScene');
+
+        noBtn.addEventListener('click', () => {
+            noCount++;
+            if (noCount === 1) {
+                document.title = 'are you sure???';
+                message.textContent = 'are you sure???';
+            } else if (noCount === 2) {
+                document.title = 'pleaseeee 😢';
+                message.textContent = 'pleaseeee 😢';
+            }
+            // After 3rd no, the mouseover event will handle avoiding
+        });
+
+        noBtn.addEventListener('mouseover', () => {
+            if (noCount >= 3) {
+                // Move the button to a random position
+                const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+                const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+            }
+        });
+
+        yesBtn.addEventListener('click', () => {
+            document.title = 'Thanks for forgiving me heres a flower 🌸🐱 (i will be your goodboy :))';
+            message.textContent = 'Thanks for forgiving me heres a flower 🌸🐱 (i will be your goodboy :))';
+            // Show final scene
+            finalScene.style.display = 'block';
+            // Trigger fireworks
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    createFirework();
+                }, i * 100);
+            }
+        });
+
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = Math.random() * 100 + '%';
+            firework.style.top = Math.random() * 100 + '%';
+            document.body.appendChild(firework);
+            setTimeout(() => {
+                firework.remove();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
